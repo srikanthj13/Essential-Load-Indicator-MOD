@@ -1,75 +1,143 @@
+<div align="center">
+
 # Essential Load Indicator
 
-A minimal, CSS-only Zen Browser mod that displays a tiny white circular dot on every loaded, inactive Essential tab — with a configurable indicator position.
+A subtle visual cue for loaded Essential tabs in Zen Browser.
 
-## What It Does
+<p align="center">
+  <code>v1.1.0</code> &nbsp;&middot;&nbsp;
+  <code>MIT</code> &nbsp;&middot;&nbsp;
+  <code>Zen Browser 1.28b</code> &nbsp;&middot;&nbsp;
+  <code>CSS-only</code>
+</p>
 
-- Places a `5px × 5px` circular `#FFFFFF` indicator on loaded, inactive Essential tabs (default position: **Bottom Centre**, centered beneath the favicon).
-- Uses a pure CSS `::after` pseudo-element positioned relative to `.tab-content` with `pointer-events: none` so clicking and hovering are unaffected.
-- Supports 8 configurable positions via Zen Mods settings using `-moz-pref()` CSS media queries (no JavaScript).
-- Leaves favicons, opacity, tab dimensions, spacing, animations, normal tabs, and Zen's native active-tab border completely unchanged.
-- Works in both the expanded and collapsed vertical Essentials sidebar.
+<br />
 
-## Essential Tab Behavior
+<img src="./hero-preview.webp" alt="Minimalist dark Zen Browser window showing a 5px white circular indicator on loaded, inactive Essential tabs alongside a magnified detail view" width="100%" />
 
-| Tab state | Selector match | Indicator |
+</div>
+
+---
+
+## What it does
+
+A crisp `5px × 5px` circular `#FFFFFF` indicator marks Essential tabs that are loaded in the background. Active tabs retain Zen's native border, while unloaded and regular tabs stay untouched.
+
+<p align="center">
+  <img src="./indicator-behavior.webp" alt="Three-state comparison of Essential tabs: loaded inactive with indicator visible, active Essential with indicator hidden, and unloaded pending with indicator hidden" width="100%" />
+</p>
+
+---
+
+## Indicator positions
+
+Choose from eight placements through Zen's native **Settings → Zen Mods → Essential Load Indicator** dropdown. Defaults to `bottom-centre`.
+
+<p align="center">
+  <img src="./indicator-positions.webp" alt="Spatial 3×3 matrix illustrating all eight configurable indicator positions around an Essential tab tile, with Bottom Centre marked as default" width="100%" />
+</p>
+
+<p align="center">
+  <img src="./position-settings.webp" alt="Zen Mods native settings panel with the Indicator Position dropdown expanded showing all eight options" width="100%" />
+</p>
+
+<p align="center">
+  <img src="./customization-overview.webp" alt="Overview showing Top Left, Bottom Centre, Top Right expanded sidebars alongside a compact collapsed vertical rail using Centre Right" width="100%" />
+</p>
+
+---
+
+## Behaviour
+
+| Tab state | Indicator | Notes |
 | --- | --- | --- |
-| Loaded, inactive Essential | `.tabbrowser-tab[zen-essential="true"]:not([pending]):not([selected])` | White `5px` dot at selected position |
-| Active Essential | `[zen-essential="true"][selected]` | None (preserves native active border) |
-| Unloaded Essential | `[zen-essential="true"][pending]` | None |
-| Normal / non-Essential tab | without `[zen-essential="true"]` | None (untouched) |
+| Loaded, inactive Essential | Visible | `5px` white dot at configured position |
+| Active Essential | Hidden | Native active-tab border preserved |
+| Pending / unloaded Essential | Hidden | No visual change |
+| Regular tab | Unaffected | Scoped strictly to `[zen-essential="true"]` |
 
-## Configuration: Indicator Position
+<p align="center">
+  <img src="./active-tab-exclusion.webp" alt="Active tab exclusion diagram showing an Essential tab transitioning from inactive with dot to active with its native border retained and no dot" width="100%" />
+</p>
 
-When installed as a Zen Mod with `preferences.json`, an **Indicator Position** dropdown appears in Zen Mods settings (`mod.99b04fcb-3c55-49a2-8984-5fafc056843e.position`).
+<p align="center">
+  <img src="./normal-tab-isolation.webp" alt="Sidebar isolation diagram showing the indicator scoped strictly to Essential tabs while regular workspace tabs remain untouched" width="100%" />
+</p>
 
-| Label | Value | Default |
-| --- | --- | --- |
-| Top Centre | `top-centre` | |
-| Top Left | `top-left` | |
-| Top Right | `top-right` | |
-| Centre Left | `centre-left` | |
-| Centre Right | `centre-right` | |
-| Bottom Centre | `bottom-centre` | Yes |
-| Bottom Left | `bottom-left` | |
-| Bottom Right | `bottom-right` | |
+---
 
-If the preference is unset or cleared, the mod falls back to `bottom-centre`.
+## Lightweight by design
 
-## Installation & Updating
+Pure CSS via a `::after` pseudo-element inside `.tab-content` with `pointer-events: none` and `@media (-moz-pref())` rules. No JavaScript, animations, filters, or layout shifts.
 
-### Option 1: Manual Local Install (`userChrome.css`)
+<p align="center">
+  <img src="./css-only-architecture.webp" alt="Technical schematic showing the CSS-only pipeline from Zen Mods preferences.json through @media (-moz-pref()) to the 5px ::after dot, with zero JavaScript, animations, or layout shift" width="100%" />
+</p>
 
-1. Open Zen Browser and navigate to `about:support`.
-2. Next to **Profile Folder**, open the directory (on macOS, typically `~/Library/Application Support/zen/Profiles/<profile-name>/`).
-3. Open `about:config`, search for `toolkit.legacyUserProfileCustomizations.stylesheets`, and set it to `true`.
-4. Copy `chrome.css` into `<profile-folder>/chrome/essential-load-indicator.css` (overwriting the previous version when updating).
-5. Ensure `<profile-folder>/chrome/userChrome.css` contains:
-   ```css
-   @import "essential-load-indicator.css";
-   ```
-6. *(Optional)* To change the position when using `userChrome.css` alone, open `about:config`, create a **String** preference named `mod.99b04fcb-3c55-49a2-8984-5fafc056843e.position`, and set it to one of the values above (e.g. `top-right`).
-7. Restart Zen Browser.
+---
 
-### Option 2: Zen Mods Folder (with Settings Dropdown)
+## Installation and configuration
 
-1. Copy both `chrome.css` and `preferences.json` into:
-   ```text
-   <profile-folder>/chrome/zen-themes/99b04fcb-3c55-49a2-8984-5fafc056843e/
-   ```
-2. Ensure the mod's entry in `<profile-folder>/zen-themes.json` includes a truthy `"preferences"` field (for example, the URL from `theme.json`).
-3. Restart Zen Browser and choose your preferred position from **Settings → Zen Mods → Essential Load Indicator → Indicator Position**.
+Installed locally through Zen Browser's native Zen Mods system.
 
-## Screenshots
+1. Open `about:support` in Zen Browser and open your **Profile Folder**.
+2. Create `<profile-folder>/chrome/zen-themes/99b04fcb-3c55-49a2-8984-5fafc056843e/`.
+3. Copy `chrome.css`, `preferences.json`, and `README.md` (renamed to `readme.md`) into that directory.
+4. Back up `<profile-folder>/zen-themes.json` and add the entry below to the top-level object:
 
-![Essential Load Indicator preview placeholder](./image.png)
+```json
+"99b04fcb-3c55-49a2-8984-5fafc056843e": {
+  "id": "99b04fcb-3c55-49a2-8984-5fafc056843e",
+  "name": "Essential Load Indicator",
+  "description": "Shows a 5px white dot on loaded, inactive Essential tabs with configurable position.",
+  "homepage": "",
+  "style": "",
+  "readme": "",
+  "image": "",
+  "author": "srikanthj13",
+  "preferences": true,
+  "version": "1.1.0",
+  "tags": ["essentials", "tabs", "indicator", "minimal"],
+  "createdAt": "2026-12-29",
+  "updatedAt": "2026-12-29",
+  "enabled": true
+}
+```
 
-> **Note:** `image.png` is currently a `600×400` placeholder illustration. Replace it with a real `600×400` PNG screenshot captured from Zen Browser before publishing or submitting to a registry.
+5. Restart Zen Browser, then open **Settings → Zen Mods**, toggle **Essential Load Indicator** **Off → On** once to compile `chrome/zen-themes.css`, and select a position from the **Indicator Position** dropdown.
 
-## Credits
+<sub>If previously installed via <code>userChrome.css</code>, remove that <code>@import</code> to avoid loading the stylesheet twice. To update later, replace the files in the mod directory, restart Zen, or toggle the mod Off → On.</sub>
 
-Created by **Srikanth J.** ([srikanthj13](https://github.com/srikanthj13)).
+---
 
-## License
+## Project information
 
-Released under the [MIT License](./LICENSE).
+| Field | Value |
+| --- | --- |
+| Version | `1.1.0` |
+| Compatibility | Zen Browser `1.28b` (macOS; requires Gecko 137+ for `-moz-pref()`) |
+| License | [MIT License](./LICENSE) |
+| Mod ID | `99b04fcb-3c55-49a2-8984-5fafc056843e` |
+| Preference key | `mod.99b04fcb-3c55-49a2-8984-5fafc056843e.position` |
+
+```text
+chrome.css                   CSS-only indicator and -moz-pref() rules
+preferences.json             Native Zen Mods dropdown preference
+theme.json                   Mod metadata
+README.md                    Project homepage
+LICENSE                      MIT License
+hero-preview.webp            Hero illustration
+indicator-behavior.webp      Core tab-state comparison
+indicator-positions.webp     Eight-position matrix
+position-settings.webp       Native settings dropdown
+customization-overview.webp  Expanded and compact sidebar overview
+active-tab-exclusion.webp    Active tab exclusion
+normal-tab-isolation.webp    Normal tab isolation
+css-only-architecture.webp   CSS-only architecture schematic
+```
+
+---
+
+<p align="center">
+  <sub>Created by Srikanth J. &middot; MIT License</sub>
+</p>
