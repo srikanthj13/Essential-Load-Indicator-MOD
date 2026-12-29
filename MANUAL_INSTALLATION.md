@@ -10,8 +10,16 @@ This guide explains how to install **Essential Load Indicator** (`v1.1.0`) manua
 
 ## Compatibility
 
-- **Verified browser:** Zen Browser `1.28b` (macOS).
+- **Browser:** Zen Browser `1.28b` · macOS, Windows and Linux.
 - **Dynamic position switching:** Requires `@media (-moz-pref())` support (Gecko 137 or newer). Without it, the indicator uses its default `bottom-centre` position.
+
+Essential Load Indicator is CSS-only and uses no platform-specific APIs, so it is intended to work on macOS, Windows and Linux:
+
+| Platform | Status |
+| --- | --- |
+| macOS | Tested |
+| Windows | Expected to work; not independently verified |
+| Linux | Expected to work; not independently verified |
 
 ---
 

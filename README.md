@@ -115,10 +115,19 @@ Installed locally through Zen Browser's native Zen Mods system.
 | Field | Value |
 | --- | --- |
 | Version | `1.1.0` |
-| Compatibility | Zen Browser `1.28b` (macOS; requires Gecko 137+ for `-moz-pref()`) |
+| Compatibility | Zen Browser `1.28b` · macOS, Windows and Linux |
+| Requirement | Gecko 137+ for `@media (-moz-pref())` position switching |
 | License | [MIT License](./LICENSE) |
 | Mod ID | `99b04fcb-3c55-49a2-8984-5fafc056843e` |
 | Preference key | `mod.99b04fcb-3c55-49a2-8984-5fafc056843e.position` |
+
+Essential Load Indicator is CSS-only and uses no platform-specific APIs, so it is intended to work on macOS, Windows and Linux.
+
+| Platform | Status |
+| --- | --- |
+| macOS | Tested |
+| Windows | Expected to work; not independently verified |
+| Linux | Expected to work; not independently verified |
 
 ```text
 chrome.css                   CSS-only indicator and -moz-pref() rules
