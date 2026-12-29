@@ -4,15 +4,98 @@
   position: relative;
 }
 
+/* Default position: bottom-centre */
 .tabbrowser-tab[zen-essential="true"]:not([pending]):not([selected]) .tab-content::after {
   content: "";
   position: absolute;
-  left: 50%;
+  top: auto;
+  right: auto;
   bottom: 4px;
+  left: 50%;
   width: 5px;
   height: 5px;
   transform: translateX(-50%);
   border-radius: 50%;
   background-color: #FFFFFF;
   pointer-events: none;
+}
+
+@media (-moz-pref("mod.99b04fcb-3c55-49a2-8984-5fafc056843e.position", "top-centre")) {
+  .tabbrowser-tab[zen-essential="true"]:not([pending]):not([selected]) .tab-content::after {
+    top: 4px;
+    right: auto;
+    bottom: auto;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+}
+
+@media (-moz-pref("mod.99b04fcb-3c55-49a2-8984-5fafc056843e.position", "top-left")) {
+  .tabbrowser-tab[zen-essential="true"]:not([pending]):not([selected]) .tab-content::after {
+    top: 4px;
+    right: auto;
+    bottom: auto;
+    left: 4px;
+    transform: none;
+  }
+}
+
+@media (-moz-pref("mod.99b04fcb-3c55-49a2-8984-5fafc056843e.position", "top-right")) {
+  .tabbrowser-tab[zen-essential="true"]:not([pending]):not([selected]) .tab-content::after {
+    top: 4px;
+    right: 4px;
+    bottom: auto;
+    left: auto;
+    transform: none;
+  }
+}
+
+@media (-moz-pref("mod.99b04fcb-3c55-49a2-8984-5fafc056843e.position", "centre-left")) {
+  .tabbrowser-tab[zen-essential="true"]:not([pending]):not([selected]) .tab-content::after {
+    top: 50%;
+    right: auto;
+    bottom: auto;
+    left: 4px;
+    transform: translateY(-50%);
+  }
+}
+
+@media (-moz-pref("mod.99b04fcb-3c55-49a2-8984-5fafc056843e.position", "centre-right")) {
+  .tabbrowser-tab[zen-essential="true"]:not([pending]):not([selected]) .tab-content::after {
+    top: 50%;
+    right: 4px;
+    bottom: auto;
+    left: auto;
+    transform: translateY(-50%);
+  }
+}
+
+@media (-moz-pref("mod.99b04fcb-3c55-49a2-8984-5fafc056843e.position", "bottom-centre")) {
+  .tabbrowser-tab[zen-essential="true"]:not([pending]):not([selected]) .tab-content::after {
+    top: auto;
+    right: auto;
+    bottom: 4px;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+}
+
+@media (-moz-pref("mod.99b04fcb-3c55-49a2-8984-5fafc056843e.position", "bottom-left")) {
+  .tabbrowser-tab[zen-essential="true"]:not([pending]):not([selected]) .tab-content::after {
+    top: auto;
+    right: auto;
+    bottom: 4px;
+    left: 4px;
+    transform: none;
+  }
+}
+
+@media (-moz-pref("mod.99b04fcb-3c55-49a2-8984-5fafc056843e.position", "bottom-right")) {
+  .tabbrowser-tab[zen-essential="true"]:not([pending]):not([selected]) .tab-content::after {
+    top: auto;
+    right: 4px;
+    bottom: 4px;
+    left: auto;
+    transform: none;
+  }
 }

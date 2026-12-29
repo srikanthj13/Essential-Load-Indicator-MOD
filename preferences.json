@@ -1,0 +1,42 @@
+[
+  {
+    "property": "mod.99b04fcb-3c55-49a2-8984-5fafc056843e.position",
+    "label": "Indicator Position",
+    "type": "dropdown",
+    "defaultValue": "bottom-centre",
+    "options": [
+      {
+        "label": "Top Centre",
+        "value": "top-centre"
+      },
+      {
+        "label": "Top Left",
+        "value": "top-left"
+      },
+      {
+        "label": "Top Right",
+        "value": "top-right"
+      },
+      {
+        "label": "Centre Left",
+        "value": "centre-left"
+      },
+      {
+        "label": "Centre Right",
+        "value": "centre-right"
+      },
+      {
+        "label": "Bottom Centre",
+        "value": "bottom-centre"
+      },
+      {
+        "label": "Bottom Left",
+        "value": "bottom-left"
+      },
+      {
+        "label": "Bottom Right",
+        "value": "bottom-right"
+      }
+    ]
+  }
+]
