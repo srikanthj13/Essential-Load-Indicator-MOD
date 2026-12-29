@@ -1,0 +1,19 @@
+{
+  "id": "99b04fcb-3c55-49a2-8984-5fafc056843e",
+  "name": "Essential Load Indicator",
+  "description": "Shows a 5px white dot beneath the favicon of loaded, inactive Essential tabs.",
+  "homepage": "https://github.com/srikanthj13/Essential-Load-Indicator",
+  "style": "https://raw.githubusercontent.com/srikanthj13/Essential-Load-Indicator/main/chrome.css",
+  "readme": "https://raw.githubusercontent.com/srikanthj13/Essential-Load-Indicator/main/README.md",
+  "image": "https://raw.githubusercontent.com/srikanthj13/Essential-Load-Indicator/main/image.png",
+  "author": "srikanthj13",
+  "version": "1.0.0",
+  "tags": [
+    "essentials",
+    "tabs",
+    "indicator",
+    "minimal"
+  ],
+  "createdAt": "2026-12-29",
+  "updatedAt": "2026-12-29"
+}

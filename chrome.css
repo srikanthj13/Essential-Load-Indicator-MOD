@@ -1,0 +1,18 @@
+/* Essential Load Indicator — Zen Browser Mod */
+
+.tabbrowser-tab[zen-essential="true"]:not([pending]):not([selected]) .tab-content {
+  position: relative;
+}
+
+.tabbrowser-tab[zen-essential="true"]:not([pending]):not([selected]) .tab-content::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 4px;
+  width: 5px;
+  height: 5px;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background-color: #FFFFFF;
+  pointer-events: none;
+}
